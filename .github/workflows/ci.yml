@@ -1,0 +1,40 @@
+name: E2E Suite
+
+# Runs the green functional suite headless, in parallel, on every push/PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: WebdriverIO (headless, parallel)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Run E2E suite
+        run: npm test
+        env:
+          HEADLESS: 'true'
+          MAX_INSTANCES: '4'
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: error-screenshots
+          path: errorShots/
+          if-no-files-found: ignore

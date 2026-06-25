@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+logs/
+.idea/
+.vscode/
+.explore-*.html
+.tmp/
+
+# WebdriverIO / test artifacts
+**/.wdio/
+allure-results/
+screenshots/
+errorShots/
