@@ -1,5 +1,7 @@
 # Askuity Automation — SwiftShop E2E Suite
 
+[![E2E Suite](https://github.com/harikannan976-cloud/QA_Askutiy_Automation/actions/workflows/ci.yml/badge.svg)](https://github.com/harikannan976-cloud/QA_Askutiy_Automation/actions/workflows/ci.yml)
+
 End-to-end UI automation for the **SwiftShop** QA assessment application
 (`https://qa-task--oyettijon.replit.app`), built with **WebdriverIO + TypeScript**
 using the **Page Object Model** and OOP principles.
